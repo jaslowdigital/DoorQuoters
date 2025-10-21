@@ -7,16 +7,33 @@ export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-          <div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12">
+          <div className="lg:col-span-2">
             <h3 className="font-serif text-2xl font-bold mb-4">Door Quoters</h3>
-            <p className="text-primary-foreground/80 leading-relaxed">
-              Professional door installation and replacement services for your home or business.
+            <p className="text-primary-foreground/80 leading-relaxed mb-6">
+              Professional door installation and replacement services for your home or business. Get your free quote today!
             </p>
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <Phone className="h-4 w-4 flex-shrink-0" />
+                <span className="text-primary-foreground/80">(555) 123-4567</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="h-4 w-4 flex-shrink-0" />
+                <span className="text-primary-foreground/80">info@doorquoters.com</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <MapPin className="h-4 w-4 flex-shrink-0 mt-1" />
+                <span className="text-primary-foreground/80">
+                  123 Main Street<br />
+                  Anytown, USA 12345
+                </span>
+              </div>
+            </div>
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-4">Quick Links</h4>
+            <h4 className="font-semibold text-lg mb-4">Company</h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className="text-primary-foreground/80 hover:text-primary-foreground transition">
@@ -29,13 +46,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/quote" className="text-primary-foreground/80 hover:text-primary-foreground transition">
-                  Get Quote
+                <Link href="/about" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-primary-foreground/80 hover:text-primary-foreground transition">
-                  About Us
+                <Link href="/contact" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  Contact
                 </Link>
               </li>
               <li>
@@ -47,33 +64,48 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-4">Services</h4>
-            <ul className="space-y-2 text-primary-foreground/80">
-              <li>Entry Door Installation</li>
-              <li>Patio Door Replacement</li>
-              <li>French Door Installation</li>
-              <li>Storm Door Services</li>
-              <li>Custom Door Solutions</li>
+            <h4 className="font-semibold text-lg mb-4">Door Categories</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/doors-by-material" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  By Material
+                </Link>
+              </li>
+              <li>
+                <Link href="/doors-by-design" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  By Design
+                </Link>
+              </li>
+              <li>
+                <Link href="/door-types" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  Door Types
+                </Link>
+              </li>
+              <li>
+                <Link href="/about-doors" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  About Doors
+                </Link>
+              </li>
+              <li>
+                <Link href="/sitemap" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  Site Map
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-semibold text-lg mb-4">Contact Info</h4>
-            <ul className="space-y-3">
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 flex-shrink-0" />
-                <span className="text-primary-foreground/80">(555) 123-4567</span>
+            <h4 className="font-semibold text-lg mb-4">Legal</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link href="/privacy-policy" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  Privacy Policy
+                </Link>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 flex-shrink-0" />
-                <span className="text-primary-foreground/80">info@doorquoters.com</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 flex-shrink-0 mt-1" />
-                <span className="text-primary-foreground/80">
-                  123 Main Street<br />
-                  Anytown, USA 12345
-                </span>
+              <li>
+                <Link href="/terms-of-service" className="text-primary-foreground/80 hover:text-primary-foreground transition">
+                  Terms of Service
+                </Link>
               </li>
             </ul>
           </div>

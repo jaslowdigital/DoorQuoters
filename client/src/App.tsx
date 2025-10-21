@@ -11,6 +11,14 @@ import About from "@/pages/About";
 import QuoteCalculator from "@/pages/QuoteCalculator";
 import Contact from "@/pages/Contact";
 import FAQ from "@/pages/FAQ";
+import DoorsByMaterial from "@/pages/DoorsByMaterial";
+import DoorsByDesign from "@/pages/DoorsByDesign";
+import DoorTypes from "@/pages/DoorTypes";
+import DoorDetail from "@/pages/DoorDetail";
+import AboutDoors from "@/pages/AboutDoors";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import SiteMap from "@/pages/SiteMap";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,6 +30,14 @@ function Router() {
       <Route path="/quote" component={QuoteCalculator} />
       <Route path="/contact" component={Contact} />
       <Route path="/faq" component={FAQ} />
+      <Route path="/doors-by-material" component={DoorsByMaterial} />
+      <Route path="/doors-by-design" component={DoorsByDesign} />
+      <Route path="/door-types" component={DoorTypes} />
+      <Route path="/doors/:id" component={DoorDetail} />
+      <Route path="/about-doors" component={AboutDoors} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/sitemap" component={SiteMap} />
       <Route component={NotFound} />
     </Switch>
   );
