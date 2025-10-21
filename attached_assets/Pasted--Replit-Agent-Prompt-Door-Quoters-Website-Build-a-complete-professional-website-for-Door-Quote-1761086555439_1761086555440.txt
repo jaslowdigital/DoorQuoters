@@ -1,0 +1,218 @@
+# Replit Agent Prompt: Door Quoters Website
+
+Build a complete, professional website for Door Quoters (doorquoters.com) - a door installation and replacement service.
+
+## Project Requirements
+
+### Technology Stack
+- React with Vite for fast development
+- Tailwind CSS for styling with a craftsman/woodworking aesthetic
+- React Hook Form for form management
+- Email.js or similar service for form submissions
+- Responsive design (mobile, tablet, desktop)
+
+### Website Structure (Static Pages)
+
+1. **Homepage**
+   - Hero section with compelling headline about door installation/replacement
+   - Service overview cards (residential, commercial, custom)
+   - Why choose us section (experience, quality, warranty)
+   - Customer testimonials section
+   - Call-to-action for free quote
+
+2. **Services Page**
+   - Detailed service descriptions
+   - Door types we install (entry doors, patio doors, french doors, storm doors)
+   - Process overview (consultation → measurement → installation)
+   - Before/after image gallery
+
+3. **About Us Page**
+   - Company story and mission
+   - Team introduction
+   - Certifications and partnerships
+   - Service area map
+
+4. **Quote Calculator Page** (Main Feature - see details below)
+
+5. **Contact Page**
+   - Contact form
+   - Business hours
+   - Service areas
+   - Phone, email, address
+
+6. **FAQ Page**
+   - Common questions about door installation
+   - Pricing transparency
+   - Timeline expectations
+   - Warranty information
+
+### Quote Calculator Feature (Critical Component)
+
+**Step 1: Door Configuration Form**
+- Door Type (dropdown):
+  - Entry Door (steel, fiberglass, wood)
+  - Patio/Sliding Door
+  - French Door (single, double)
+  - Storm Door
+  - Custom Door
+  
+- Door Size (dropdown):
+  - Standard Single (36" x 80")
+  - Standard Double (72" x 80")
+  - Custom dimensions (width x height inputs)
+
+- Energy Efficiency Rating (radio buttons):
+  - Standard (R-value 2-4)
+  - Energy Star (R-value 5-7)
+  - Premium (R-value 8+)
+
+- Windows in Door (radio buttons):
+  - No windows
+  - Half glass
+  - 3/4 glass
+  - Full glass lite
+  - Decorative glass
+
+- Lock Configuration (dropdown):
+  - Standard deadbolt (1 lock)
+  - Deadbolt + handleset (2 locks)
+  - Smart lock upgrade
+  - Multi-point locking system
+
+- ZIP Code (input field):
+  - Required for location-based pricing
+  - Real-time validation
+
+**Step 2: Lead Capture Modal**
+- Triggers BEFORE showing quote
+- Modal overlay (can't close without filling)
+- Required fields:
+  - First Name
+  - Last Name
+  - Phone Number (formatted: (XXX) XXX-XXXX)
+  - Email Address (validated)
+  - ZIP Code (pre-filled from Step 1)
+- Privacy assurance text
+- "Get My Quote" button
+
+**Step 3: Quote Display**
+- Breakdown of pricing:
+  - Door material cost
+  - Installation labor
+  - Hardware costs
+  - Location surcharge (if applicable)
+  - Energy efficiency premium
+- Total price range (e.g., "$2,800 - $3,200")
+- "Schedule Consultation" CTA button
+- Option to email quote
+
+### Pricing Logic (Location-Based)
+
+Create a pricing calculator function with these base rates:
+
+**Base Door Costs:**
+- Steel Entry: $800-1,200
+- Fiberglass Entry: $1,200-2,000
+- Wood Entry: $2,000-4,000
+- Patio Door: $1,500-3,000
+- French Door: $2,000-3,500
+- Storm Door: $400-800
+
+**Installation Base Rate:** $300-600
+
+**Modifiers:**
+- Energy Star: +15-20%
+- Premium efficiency: +25-35%
+- Windows: +$200-500 (depending on glass type)
+- Smart lock: +$200-400
+- Multi-point lock: +$150-300
+- Custom size: +$300-800
+
+**Location Multipliers by ZIP (first 3 digits):**
+- Urban areas (high demand): 1.15x
+- Suburban areas: 1.0x
+- Rural areas: 1.1x (travel surcharge)
+- Use a simplified ZIP mapping (you can use major metro areas)
+
+### Design Aesthetic (Craftsman/Professional)
+
+**Color Palette:**
+- Primary: Deep walnut brown (#5D4037)
+- Secondary: Warm oak (#A1887F)
+- Accent: Copper/bronze (#B87333)
+- Neutrals: Cream (#F5F5DC), charcoal (#424242)
+
+**Visual Style:**
+- Clean lines with subtle wood grain textures
+- High-quality door images (use placeholder images initially)
+- Professional typography (serif headings, sans-serif body)
+- Warm, inviting photography
+- Subtle shadows and depth
+
+**UI Elements:**
+- Rounded buttons with subtle gradients
+- Card-based layouts with soft shadows
+- Wood texture backgrounds (subtle, not overpowering)
+- Craftsman-style icons (hammer, ruler, door frame)
+
+### Technical Implementation Notes
+
+1. **Form Validation:**
+   - Real-time validation for all inputs
+   - Clear error messages
+   - ZIP code format checking
+   - Email format validation
+   - Phone number formatting
+
+2. **Lead Submission:**
+   - Store form data temporarily in state
+   - Send to Email.js or backend API
+   - Show success confirmation
+   - Option to download/email quote as PDF
+
+3. **Mobile Responsiveness:**
+   - Stack form elements vertically on mobile
+   - Touch-friendly buttons and inputs
+   - Modal takes full screen on mobile
+   - Collapsible navigation menu
+
+4. **Performance:**
+   - Lazy load images
+   - Optimize static assets
+   - Fast page transitions
+   - Minimal JavaScript bundle
+
+5. **SEO Considerations:**
+   - Semantic HTML
+   - Meta descriptions for each page
+   - Alt text for all images
+   - Clean URL structure
+
+### Deliverables
+
+- Fully functional multi-page website
+- Interactive quote calculator with lead capture
+- Responsive design across all devices
+- Form submission integration ready
+- Static placeholder images (labeled for replacement)
+- README with deployment instructions
+- Environment variables template for API keys
+
+### Testing Requirements
+
+- Test all form validations
+- Test quote calculator with various inputs
+- Verify modal prevents closing without form completion
+- Test on mobile, tablet, and desktop
+- Cross-browser compatibility (Chrome, Firefox, Safari)
+
+## Additional Instructions
+
+- Use modern React patterns (hooks, functional components)
+- Include helpful comments in code
+- Create reusable components
+- Add smooth transitions and animations
+- Include a simple admin dashboard idea for viewing leads (bonus)
+- Make pricing easy to update in a constants file
+
+Build this as a production-ready website that looks professional and trustworthy for homeowners seeking door installation services.
