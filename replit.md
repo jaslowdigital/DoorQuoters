@@ -1,0 +1,157 @@
+# Door Quoters - Professional Door Installation Website
+
+## Overview
+A complete, professional website for Door Quoters, a door installation and replacement service. Features an advanced quote calculator with lead capture, location-based pricing, and a beautiful craftsman aesthetic.
+
+## Recent Changes (October 21, 2025)
+- Initial project setup with craftsman design system
+- Implemented complete schema for leads, quotes, and contact forms
+- Built all frontend pages: Home, Services, About, Quote Calculator, Contact, FAQ
+- Created reusable Navigation and Footer components
+- Developed advanced quote calculator with multi-step form
+- Implemented lead capture modal with validation
+- Added location-based pricing logic with ZIP code multipliers
+
+## Architecture
+
+### Frontend
+- **Framework**: React with Vite
+- **Routing**: Wouter for client-side routing
+- **Styling**: Tailwind CSS with custom craftsman color palette
+- **Forms**: React Hook Form with Zod validation
+- **UI Components**: Shadcn UI components
+- **State Management**: React Query for API calls
+
+### Design System
+**Color Palette (Craftsman Aesthetic)**:
+- Primary (Deep Walnut): `25 35% 27%` - Navigation, headers, CTAs
+- Secondary (Warm Oak): `28 23% 59%` - Accents, cards
+- Accent (Copper): `30 50% 45%` - Important CTAs, highlights
+- Background: White/Cream tones
+- Typography: Playfair Display (serif headings), Open Sans/Inter (body)
+
+### Pages
+1. **Home** (`/`) - Hero section, service cards, why choose us stats, testimonials, CTA
+2. **Services** (`/services`) - Detailed door types, features, installation process
+3. **About** (`/about`) - Company story, team, values, certifications
+4. **Quote Calculator** (`/quote`) - Multi-step form with door configuration and lead capture
+5. **Contact** (`/contact`) - Contact form, business hours, location info
+6. **FAQ** (`/faq`) - Accordion-style frequently asked questions
+
+### Key Features
+
+#### Quote Calculator Flow
+1. **Step 1**: Customer fills door specifications
+   - Door type (steel, fiberglass, wood, patio, french, storm, custom)
+   - Door size (standard single/double or custom dimensions)
+   - Energy efficiency rating (Standard, Energy Star, Premium)
+   - Windows options (none, half glass, 3/4 glass, full glass, decorative)
+   - Lock configuration (standard, handleset, smart, multi-point)
+   - ZIP code for location-based pricing
+
+2. **Step 2**: Lead capture modal (required before showing quote)
+   - First name, last name
+   - Phone number (formatted: (XXX) XXX-XXXX)
+   - Email address
+   - ZIP code (pre-filled)
+   - Cannot be dismissed without completing
+
+3. **Step 3**: Quote display with itemized breakdown
+   - Door material cost
+   - Installation labor
+   - Hardware costs
+   - Energy efficiency premium
+   - Location surcharge (if applicable)
+   - Total price range
+
+#### Pricing Intelligence
+- Base costs for all door types
+- Energy efficiency multipliers (1.0x, 1.175x, 1.3x)
+- Window upgrade costs ($200-$500)
+- Lock upgrade costs ($100-$400)
+- Custom size surcharge ($300-$800)
+- ZIP code location multipliers:
+  - Urban areas (NYC, LA, Chicago, etc.): 1.15x
+  - Suburban areas (default): 1.0x
+  - Rural areas: 1.1x
+
+### Data Models
+
+**Lead Schema**:
+- firstName, lastName, email, phone, zipCode
+- doorType, doorSize, energyEfficiency, windows, locks
+- quoteMin, quoteMax, createdAt
+
+**Contact Schema**:
+- name, email, phone (optional), message, createdAt
+
+**Door Config Schema**:
+- doorType, doorSize, customWidth, customHeight
+- energyEfficiency, windows, locks, zipCode
+
+## Project Structure
+```
+client/
+├── src/
+│   ├── components/
+│   │   ├── ui/ (Shadcn components)
+│   │   ├── Navigation.tsx
+│   │   ├── Footer.tsx
+│   │   └── LeadCaptureModal.tsx
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   ├── Services.tsx
+│   │   ├── About.tsx
+│   │   ├── QuoteCalculator.tsx
+│   │   ├── Contact.tsx
+│   │   └── FAQ.tsx
+│   ├── App.tsx
+│   └── index.css
+shared/
+├── schema.ts (Data models and Zod schemas)
+└── pricing.ts (Pricing constants and calculator)
+server/
+├── routes.ts (API endpoints)
+└── storage.ts (In-memory storage)
+```
+
+## Development
+
+### Running the App
+The application runs on a single port with Vite handling both frontend and backend:
+```bash
+npm run dev
+```
+
+### Design Guidelines
+Follow the craftsman aesthetic defined in `design_guidelines.md`:
+- Warm wood tones throughout
+- Generous spacing for readability
+- Card-based layouts with subtle shadows
+- Professional typography hierarchy
+- Mobile-responsive at all breakpoints
+
+### Form Validation
+All forms use React Hook Form with Zod schemas:
+- Real-time validation
+- Clear error messages
+- Phone number auto-formatting
+- ZIP code format checking
+- Email validation
+
+## API Endpoints (To Be Implemented)
+- `POST /api/calculate-quote` - Calculate quote based on door config
+- `POST /api/leads` - Submit lead with quote information
+- `POST /api/contact` - Submit contact form
+
+## Future Enhancements
+- Email integration for quote delivery
+- PDF generation for downloadable quotes
+- Admin dashboard for lead management
+- Before/after image gallery
+- Interactive service area map
+- Customer testimonials management
+- Appointment scheduling system
+
+## User Preferences
+None specified yet.
