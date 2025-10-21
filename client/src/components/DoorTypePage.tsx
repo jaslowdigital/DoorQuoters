@@ -10,21 +10,21 @@ interface DoorTypePageProps {
 
 export function DoorTypePage({ doorType }: DoorTypePageProps) {
   return (
-    <div className="min-h-screen">
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
+    <div className="min-h-screen bg-background">
+      <section className="bg-card py-12 md:py-16 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="max-w-3xl">
-            <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-door-type">
+            <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4" data-testid="heading-door-type">
               {doorType.name}
             </h1>
-            <p className="text-xl text-primary-foreground/90 leading-relaxed">
+            <p className="text-lg text-muted-foreground leading-relaxed">
               {doorType.description}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
             <Card className="lg:col-span-2">

@@ -136,28 +136,22 @@ export default function QuoteCalculator() {
   };
 
   return (
-    <div className="min-h-screen">
-      <section className="relative text-primary-foreground py-16 md:py-24">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${quoteHeroImage})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
-        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 text-center">
-          <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Get Your Free Quote</h1>
-          <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto leading-relaxed">
-            Answer a few simple questions to receive an instant, personalized quote for your door
-            installation
+    <div className="min-h-screen bg-background">
+      <section className="py-12 md:py-16 bg-card">
+        <div className="max-w-4xl mx-auto px-4 md:px-8 text-center">
+          <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Get Your Free Quote</h1>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            Answer a few simple questions to receive an instant, personalized quote for your door installation
           </p>
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="py-12 md:py-16">
         <div className="max-w-3xl mx-auto px-4 md:px-8">
           {!showQuote ? (
-            <Card className="shadow-xl">
-              <CardHeader className="bg-muted">
-                <CardTitle className="font-serif text-3xl">Door Configuration</CardTitle>
+            <Card>
+              <CardHeader>
+                <CardTitle className="font-serif text-2xl md:text-3xl">Door Configuration</CardTitle>
                 <p className="text-muted-foreground mt-2">
                   Fill out the details below to calculate your estimate
                 </p>
