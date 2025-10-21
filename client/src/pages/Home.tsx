@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DoorOpen, Home as HomeIcon, Building, Wrench, Shield, Award, Clock, Star } from "lucide-react";
+import heroImage from "@assets/stock_images/modern_front_door_ho_e326cb2c.jpg";
 
 export default function Home() {
   const services = [
@@ -68,8 +69,12 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_transparent_0%,_rgba(0,0,0,0.3)_100%)]" />
+      <section className="relative min-h-screen flex items-center justify-center text-primary-foreground">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 text-center">
           <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">

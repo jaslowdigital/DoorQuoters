@@ -32,6 +32,7 @@ import {
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { LeadCaptureModal } from "@/components/LeadCaptureModal";
 import { Check, DollarSign, Wrench, Lock, MapPin, Zap } from "lucide-react";
+import quoteHeroImage from "@assets/stock_images/modern_front_door_ho_11b18c69.jpg";
 
 export default function QuoteCalculator() {
   const [showLeadModal, setShowLeadModal] = useState(false);
@@ -136,8 +137,13 @@ export default function QuoteCalculator() {
 
   return (
     <div className="min-h-screen">
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
+      <section className="relative text-primary-foreground py-16 md:py-24">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${quoteHeroImage})` }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70" />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Get Your Free Quote</h1>
           <p className="text-xl text-primary-foreground/90 max-w-3xl mx-auto leading-relaxed">
             Answer a few simple questions to receive an instant, personalized quote for your door

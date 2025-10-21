@@ -11,6 +11,9 @@ A complete, professional website for Door Quoters, a door installation and repla
 - Developed advanced quote calculator with multi-step form
 - Implemented lead capture modal with validation
 - Added location-based pricing logic with ZIP code multipliers
+- Enhanced hero sections with professional front door background images
+- Added loading states and toast notifications for better UX
+- Fixed DialogContent to support hideClose prop without React warnings
 
 ## Architecture
 
@@ -31,12 +34,18 @@ A complete, professional website for Door Quoters, a door installation and repla
 - Typography: Playfair Display (serif headings), Open Sans/Inter (body)
 
 ### Pages
-1. **Home** (`/`) - Hero section, service cards, why choose us stats, testimonials, CTA
+1. **Home** (`/`) - Full-screen hero with front door background image, service cards, why choose us stats, testimonials, CTA
 2. **Services** (`/services`) - Detailed door types, features, installation process
 3. **About** (`/about`) - Company story, team, values, certifications
-4. **Quote Calculator** (`/quote`) - Multi-step form with door configuration and lead capture
+4. **Quote Calculator** (`/quote`) - Hero with door background image, multi-step form with door configuration and lead capture
 5. **Contact** (`/contact`) - Contact form, business hours, location info
 6. **FAQ** (`/faq`) - Accordion-style frequently asked questions
+
+### Hero Images
+- **Home Page**: Full-screen hero with professional front door background image
+- **Quote Calculator**: Section hero with modern door entrance background
+- Both use dark gradient overlays (from-black/70 via-black/60 to-black/70) to ensure text readability
+- Images imported from stock_images directory using @assets alias
 
 ### Key Features
 
@@ -139,10 +148,10 @@ All forms use React Hook Form with Zod schemas:
 - ZIP code format checking
 - Email validation
 
-## API Endpoints (To Be Implemented)
-- `POST /api/calculate-quote` - Calculate quote based on door config
-- `POST /api/leads` - Submit lead with quote information
-- `POST /api/contact` - Submit contact form
+## API Endpoints (Implemented)
+- `POST /api/calculate-quote` - Calculate quote based on door config (returns QuoteBreakdown)
+- `POST /api/leads` - Submit lead with quote information (saves to in-memory storage)
+- `POST /api/contact` - Submit contact form (saves to in-memory storage)
 
 ## Future Enhancements
 - Email integration for quote delivery
