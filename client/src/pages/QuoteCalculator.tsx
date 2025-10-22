@@ -31,12 +31,15 @@ import {
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { LeadCaptureModal } from "@/components/LeadCaptureModal";
-import { Check, DollarSign, Wrench, Lock, MapPin, Zap } from "lucide-react";
+import { AdDisplayModal } from "@/components/AdDisplayModal";
+import { Check, DollarSign, Wrench, Lock, MapPin, Zap, Smile } from "lucide-react";
 import quoteHeroImage from "@assets/stock_images/modern_front_door_ho_11b18c69.jpg";
 
 export default function QuoteCalculator() {
+  const [showAdModal, setShowAdModal] = useState(false);
   const [showLeadModal, setShowLeadModal] = useState(false);
   const [showQuote, setShowQuote] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
   const [quoteBreakdown, setQuoteBreakdown] = useState<QuoteBreakdown | null>(null);
   const [doorConfig, setDoorConfig] = useState<DoorConfig | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -60,6 +63,11 @@ export default function QuoteCalculator() {
 
   const handleFormSubmit = (data: DoorConfig) => {
     setDoorConfig(data);
+    setShowAdModal(true);
+  };
+
+  const handleAdComplete = () => {
+    setShowAdModal(false);
     setShowLeadModal(true);
   };
 
@@ -105,13 +113,18 @@ export default function QuoteCalculator() {
       }
 
       setShowLeadModal(false);
-      setQuoteBreakdown(breakdown);
-      setShowQuote(true);
+      setShowSuccess(true);
       
-      toast({
-        title: "Quote Generated!",
-        description: "Your personalized quote is ready below.",
-      });
+      setTimeout(() => {
+        setShowSuccess(false);
+        setQuoteBreakdown(breakdown);
+        setShowQuote(true);
+        
+        toast({
+          title: "Quote Generated!",
+          description: "Your personalized quote is ready below.",
+        });
+      }, 2000);
     } catch (error) {
       console.error("Error processing quote:", error);
       setShowLeadModal(false);
@@ -516,12 +529,39 @@ export default function QuoteCalculator() {
         </div>
       </section>
 
+      <AdDisplayModal
+        isOpen={showAdModal}
+        onComplete={handleAdComplete}
+      />
+
       <LeadCaptureModal
         open={showLeadModal}
         zipCode={form.getValues("zipCode")}
         onSubmit={handleLeadSubmit}
         isProcessing={isProcessing}
       />
+
+      {showSuccess && (
+        <div 
+          className="fixed inset-0 bg-background/95 backdrop-blur-sm z-50 flex items-center justify-center animate-in fade-in duration-500"
+          data-testid="overlay-success"
+        >
+          <div className="text-center space-y-6 animate-in zoom-in-50 duration-700">
+            <div className="relative">
+              <div className="absolute inset-0 bg-accent/20 rounded-full blur-3xl animate-pulse" />
+              <Smile className="h-32 w-32 text-accent relative animate-in spin-in-180 duration-1000" />
+            </div>
+            <div className="space-y-2 animate-in slide-in-from-bottom-4 duration-700 delay-300">
+              <h2 className="font-serif text-4xl font-bold text-foreground">
+                Success!
+              </h2>
+              <p className="text-lg text-muted-foreground">
+                Preparing your personalized quote...
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
