@@ -1,11 +1,20 @@
 import { Link, useLocation } from "wouter";
-import { Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
 
 export function Navigation() {
   const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileDoorsOpen, setMobileDoorsOpen] = useState(false);
 
   const navItems = [
     { path: "/", label: "Home" },
@@ -13,6 +22,12 @@ export function Navigation() {
     { path: "/about", label: "About Us" },
     { path: "/contact", label: "Contact" },
     { path: "/faq", label: "FAQ" },
+  ];
+
+  const doorCategories = [
+    { path: "/doors-by-material", label: "Doors by Material" },
+    { path: "/doors-by-design", label: "Doors by Design & Location" },
+    { path: "/door-types", label: "Door Types & Mechanisms" },
   ];
 
   return (
@@ -25,8 +40,51 @@ export function Navigation() {
             </div>
           </Link>
 
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-6">
-            <div className="flex items-center gap-2 text-foreground">
+            <NavigationMenu>
+              <NavigationMenuList className="gap-1">
+                {navItems.map((item) => (
+                  <NavigationMenuItem key={item.path}>
+                    <Link href={item.path}>
+                      <NavigationMenuLink
+                        className={`px-4 py-2 rounded-lg hover-elevate active-elevate-2 text-sm font-medium transition ${
+                          location === item.path ? "text-primary" : "text-foreground"
+                        }`}
+                        data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
+                      >
+                        {item.label}
+                      </NavigationMenuLink>
+                    </Link>
+                  </NavigationMenuItem>
+                ))}
+                
+                {/* Doors Dropdown */}
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium" data-testid="button-doors-dropdown">
+                    Doors
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4">
+                      {doorCategories.map((category) => (
+                        <li key={category.path}>
+                          <Link href={category.path}>
+                            <NavigationMenuLink
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate active-elevate-2"
+                              data-testid={`link-${category.path.substring(1)}`}
+                            >
+                              <div className="text-sm font-medium leading-none">{category.label}</div>
+                            </NavigationMenuLink>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            <div className="flex items-center gap-2 text-foreground ml-4">
               <Phone className="h-5 w-5" />
               <a href="tel:5551234567" className="text-lg font-semibold hover:text-primary transition">
                 (555) 123-4567
@@ -44,6 +102,7 @@ export function Navigation() {
             </Link>
           </div>
 
+          {/* Mobile Menu Button */}
           <button
             className="md:hidden p-2 hover-elevate active-elevate-2 rounded-lg"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -57,6 +116,7 @@ export function Navigation() {
           </button>
         </div>
 
+        {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <div className="md:hidden py-4 space-y-2">
             {navItems.map((item) => (
@@ -72,6 +132,39 @@ export function Navigation() {
                 </button>
               </Link>
             ))}
+
+            {/* Mobile Doors Dropdown */}
+            <div>
+              <button
+                onClick={() => setMobileDoorsOpen(!mobileDoorsOpen)}
+                className="w-full text-left px-4 py-3 rounded-lg hover-elevate active-elevate-2 flex items-center justify-between"
+                data-testid="button-mobile-doors-dropdown"
+              >
+                <span>Doors</span>
+                <ChevronDown className={`h-4 w-4 transition-transform ${mobileDoorsOpen ? "rotate-180" : ""}`} />
+              </button>
+              
+              {mobileDoorsOpen && (
+                <div className="ml-4 mt-2 space-y-2">
+                  {doorCategories.map((category) => (
+                    <Link key={category.path} href={category.path}>
+                      <button
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          setMobileDoorsOpen(false);
+                        }}
+                        className={`w-full text-left px-4 py-2 rounded-lg hover-elevate active-elevate-2 text-sm ${
+                          location === category.path ? "bg-secondary text-secondary-foreground" : ""
+                        }`}
+                        data-testid={`link-mobile-${category.path.substring(1)}`}
+                      >
+                        {category.label}
+                      </button>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
             <div className="flex items-center gap-2 px-4 py-3 text-foreground">
               <Phone className="h-5 w-5" />
