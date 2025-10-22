@@ -61,7 +61,7 @@ export function DoorTypePage({ doorType }: DoorTypePageProps) {
                 </Card>
               )}
 
-              <Card className="bg-accent/5 border-accent/20">
+              <Card className="bg-primary/5 border-primary/20">
                 <CardContent className="p-6">
                   <h3 className="font-serif text-xl font-semibold mb-4">Get Your Free Quote</h3>
                   <p className="text-muted-foreground mb-4">
@@ -69,7 +69,7 @@ export function DoorTypePage({ doorType }: DoorTypePageProps) {
                   </p>
                   <Link href="/quote">
                     <Button
-                      className="w-full bg-accent border-accent-border text-accent-foreground hover:text-accent-foreground"
+                      className="w-full"
                       data-testid="button-get-quote"
                     >
                       Calculate Quote <ArrowRight className="ml-2 h-4 w-4" />
@@ -111,7 +111,6 @@ export function DoorTypePage({ doorType }: DoorTypePageProps) {
                   <Link href="/quote">
                     <Button
                       size="lg"
-                      className="bg-accent border-accent-border text-accent-foreground hover:text-accent-foreground"
                       data-testid="button-quote-bottom"
                     >
                       Get Free Quote
