@@ -3,12 +3,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { doorCategories } from "@shared/doorTypes";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function DoorsByDesign() {
   const category = doorCategories.design;
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Doors by Design & Location"
+        description="Find the right door for every location in your home or business. Front doors, back doors, patio doors, garage doors, entry doors, and more."
+        canonical={SITE_ROUTES.doorsByDesign}
+        keywords={["front doors", "entry doors", "patio doors", "garage doors", "back doors", "side doors", "storm doors"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-category">

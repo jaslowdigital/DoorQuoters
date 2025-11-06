@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { CheckCircle2 } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function Services() {
   const doorTypes = [
@@ -76,6 +78,13 @@ export default function Services() {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Door Installation Services"
+        description="Professional door installation and replacement services. Entry doors, patio doors, french doors, and storm doors. Expert installation with warranty protection."
+        canonical={SITE_ROUTES.services}
+        keywords={["door installation", "door services", "entry door installation", "patio door installation", "french doors", "storm doors"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Our Services</h1>

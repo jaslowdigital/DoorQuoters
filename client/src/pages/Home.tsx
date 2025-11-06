@@ -2,6 +2,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { DollarSign, TrendingDown, Award, Clock, Star, CheckCircle } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function Home() {
   const features = [
@@ -61,6 +63,12 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Free Door Quotes"
+        description="Get 100% free door installation quotes online. Professional door replacement services with huge savings. Compare prices on entry doors, patio doors, french doors, and more."
+        canonical={SITE_ROUTES.home}
+        keywords={["door quotes", "door installation", "door replacement", "free quotes", "entry doors", "patio doors", "french doors"]}
+      />
       <section className="bg-card py-16 md:py-24">
         <div className="max-w-4xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold mb-6">

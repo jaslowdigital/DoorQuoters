@@ -3,12 +3,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { doorCategories } from "@shared/doorTypes";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function DoorsByMaterial() {
   const category = doorCategories.material;
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Doors by Material"
+        description="Choose the perfect door material for your needs - from classic wood to modern fiberglass. Explore metal, steel, glass, plastic, and more door materials."
+        canonical={SITE_ROUTES.doorsByMaterial}
+        keywords={["wood doors", "steel doors", "fiberglass doors", "glass doors", "metal doors", "door materials"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-category">

@@ -3,12 +3,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { doorCategories } from "@shared/doorTypes";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function DoorTypes() {
   const category = doorCategories.type;
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Door Types & Mechanisms"
+        description="Explore different door operating mechanisms and styles. French doors, sliding doors, pocket doors, bi-fold doors, pivot doors, and more."
+        canonical={SITE_ROUTES.doorTypes}
+        keywords={["french doors", "sliding doors", "pocket doors", "bi-fold doors", "pivot doors", "door mechanisms"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-category">

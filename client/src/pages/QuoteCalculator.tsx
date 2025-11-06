@@ -34,6 +34,8 @@ import { LeadCaptureModal } from "@/components/LeadCaptureModal";
 import { AdDisplayModal } from "@/components/AdDisplayModal";
 import { Check, DollarSign, Wrench, Lock, MapPin, Zap, Smile } from "lucide-react";
 import quoteHeroImage from "@assets/stock_images/modern_front_door_ho_11b18c69.jpg";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function QuoteCalculator() {
   const [showAdModal, setShowAdModal] = useState(false);
@@ -150,6 +152,12 @@ export default function QuoteCalculator() {
 
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title="Get Your Free Door Quote"
+        description="Get an instant, personalized door installation quote. Answer a few simple questions and receive pricing for entry doors, patio doors, french doors, and more."
+        canonical={SITE_ROUTES.quote}
+        keywords={["door quote calculator", "instant door quote", "door installation estimate", "free door quote"]}
+      />
       <section className="py-12 md:py-16 bg-card">
         <div className="max-w-4xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-4xl md:text-5xl font-bold mb-4">Get Your Free Quote</h1>

@@ -1,10 +1,19 @@
 import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { doorCategories } from "@shared/doorTypes";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function SiteMap() {
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Site Map"
+        description="Complete site map for Door Quoters. Find all our door products, services, and information pages quickly and easily."
+        canonical={SITE_ROUTES.sitemap}
+        keywords={["site map", "door quoters navigation", "all pages"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-sitemap">

@@ -1,5 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Award, Users, Shield, TrendingUp } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function About() {
   const values = [
@@ -52,6 +54,12 @@ export default function About() {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="About Us"
+        description="Your trusted partner for professional door installation since 2004. Licensed, insured, and Energy Star certified. A+ BBB rating."
+        canonical={SITE_ROUTES.about}
+        keywords={["door company", "door installation company", "licensed door installer", "professional door services"]}
+      />
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">About Door Quoters</h1>

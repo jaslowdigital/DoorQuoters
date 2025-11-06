@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Check, ArrowRight, DollarSign } from "lucide-react";
 import type { DoorTypeInfo } from "@shared/doorTypes";
+import { SEOHead } from "@/components/SEOHead";
+import { getAbsoluteUrl } from "@shared/siteConfig";
 
 interface DoorTypePageProps {
   doorType: DoorTypeInfo;
@@ -11,6 +13,13 @@ interface DoorTypePageProps {
 export function DoorTypePage({ doorType }: DoorTypePageProps) {
   return (
     <div className="min-h-screen bg-background">
+      <SEOHead
+        title={doorType.name}
+        description={`${doorType.description} ${doorType.priceRange ? `Price range: ${doorType.priceRange}` : ''}`}
+        canonical={`/doors/${doorType.id}`}
+        keywords={[doorType.name.toLowerCase(), `${doorType.category} doors`, "door installation", "door replacement"]}
+      />
+      
       <section className="bg-card py-12 md:py-16 border-b border-border">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="max-w-3xl">

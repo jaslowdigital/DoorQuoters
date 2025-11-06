@@ -1,6 +1,16 @@
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
+
 export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Privacy Policy"
+        description="Door Quoters privacy policy. Learn how we collect, use, and protect your personal information when you use our door installation services."
+        canonical={SITE_ROUTES.privacyPolicy}
+        noindex={true}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-privacy">

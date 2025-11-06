@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -99,6 +101,12 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="Contact Us"
+        description="Get in touch with Door Quoters. Call (555) 123-4567 or email info@doorquoters.com. We respond within 24 hours. Mon-Fri 8am-6pm, Sat 9am-4pm."
+        canonical={SITE_ROUTES.contact}
+        keywords={["contact door quoters", "door installation contact", "door company phone", "door quote contact"]}
+      />
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8 text-center">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6">Contact Us</h1>

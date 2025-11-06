@@ -2,10 +2,19 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { DoorOpen, Shield, Zap, Award } from "lucide-react";
+import { SEOHead } from "@/components/SEOHead";
+import { SITE_ROUTES } from "@shared/siteConfig";
 
 export default function AboutDoors() {
   return (
     <div className="min-h-screen">
+      <SEOHead
+        title="About Doors"
+        description="Everything you need to know about choosing, installing, and maintaining the perfect doors. Learn about door materials, security features, energy efficiency, and styles."
+        canonical={SITE_ROUTES.aboutDoors}
+        keywords={["door information", "choosing doors", "door materials", "door security", "door energy efficiency"]}
+      />
+      
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
           <h1 className="font-serif text-5xl md:text-6xl font-bold mb-6" data-testid="heading-about-doors">
