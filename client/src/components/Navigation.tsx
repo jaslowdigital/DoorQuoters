@@ -46,16 +46,17 @@ export function Navigation() {
               <NavigationMenuList className="gap-1">
                 {navItems.map((item) => (
                   <NavigationMenuItem key={item.path}>
-                    <Link href={item.path}>
-                      <NavigationMenuLink
+                    <NavigationMenuLink asChild>
+                      <Link
+                        href={item.path}
                         className={`px-4 py-2 rounded-lg hover-elevate active-elevate-2 text-sm font-medium transition ${
                           location === item.path ? "text-primary" : "text-foreground"
                         }`}
                         data-testid={`link-${item.label.toLowerCase().replace(/\s+/g, '-')}`}
                       >
                         {item.label}
-                      </NavigationMenuLink>
-                    </Link>
+                      </Link>
+                    </NavigationMenuLink>
                   </NavigationMenuItem>
                 ))}
                 
@@ -68,14 +69,15 @@ export function Navigation() {
                     <ul className="grid w-[400px] gap-3 p-4">
                       {doorCategories.map((category) => (
                         <li key={category.path}>
-                          <Link href={category.path}>
-                            <NavigationMenuLink
+                          <NavigationMenuLink asChild>
+                            <Link
+                              href={category.path}
                               className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover-elevate active-elevate-2"
                               data-testid={`link-${category.path.substring(1)}`}
                             >
                               <div className="text-sm font-medium leading-none">{category.label}</div>
-                            </NavigationMenuLink>
-                          </Link>
+                            </Link>
+                          </NavigationMenuLink>
                         </li>
                       ))}
                     </ul>
