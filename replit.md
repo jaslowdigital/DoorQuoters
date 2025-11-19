@@ -1,7 +1,7 @@
 # Door Quoters - Professional Door Installation Website
 
 ## Overview
-Door Quoters is a professional website for a door installation and replacement service, aiming to provide a comprehensive online presence. The site features an advanced quote calculator with lead capture capabilities, location-based pricing, and a clean, light traditional aesthetic. The project's ambition is to streamline the door quotation process for customers while providing the business with an effective lead generation tool and a strong SEO footprint, particularly through geo-targeted content.
+Door Quoters is a professional website for a door installation and replacement service, aiming to provide a comprehensive online presence. The site features an advanced quote calculator with lead capture capabilities, location-based pricing, comprehensive geo-targeted location pages, and a clean, light traditional aesthetic. The project's ambition is to streamline the door quotation process for customers while providing the business with an effective lead generation tool and a strong SEO footprint, particularly through 77 geo-targeted pages (76 individual location pages + 1 county overview).
 
 ## User Preferences
 None specified yet.
@@ -24,7 +24,9 @@ The website employs a light traditional aesthetic, shifting from a dark craftsma
 
 ### Core Features
 - **Quote Calculator**: A multi-step form capturing door specifications (type, size, energy efficiency, windows, locks, ZIP code) to generate a price range. Includes a lead capture modal.
-- **Location-Specific SEO Pages**: 76 geo-targeted pages for Montgomery County, PA, with a hierarchical URL structure, comprehensive schema.org markup (LocalBusiness + Service), full H1-H6 heading hierarchy, and location-specific content.
+- **Location-Specific SEO Pages**: 77 geo-targeted pages for Montgomery County, PA:
+  - **Montgomery County Overview** (`/pennsylvania/montgomery-county`): Searchable directory with all 76 municipalities, alphabetical organization, quick-jump navigation, featured locations, coverage stats, and ItemList schema
+  - **76 Individual Town Pages** (`/pennsylvania/montgomery-county/{slug}-door-quotes`): Each with LocalBusiness + Service schema, full H1-H6 heading hierarchy, hero images (10 major towns), ZIP codes, and location-specific content
 - **Comprehensive SEO Implementation**: Enterprise-level SEO with absolute URLs for all meta tags, canonical links, Open Graph, and Twitter Cards, managed via an `SEOHead` component and centralized site configuration. Includes sitemap.xml and robots.txt generation.
 - **Ad Display Flow**: Integration of Google AdSense into the quote calculator flow, displaying an advertisement with a 5-second countdown timer before lead capture.
 - **Door Library Expansion**: Over 50 individual door pages categorized by material, design/location, and mechanism/type, utilizing a reusable `DoorTypePage` template and dynamic routing.
