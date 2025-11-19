@@ -5,6 +5,7 @@ import { doorConfigSchema, insertLeadSchema, insertContactSchema } from "@shared
 import { calculateQuote } from "@shared/pricing";
 import { SITE_URL, SITE_ROUTES, getAbsoluteUrl } from "@shared/siteConfig";
 import { doorTypes } from "@shared/doorTypes";
+import { montgomeryCountyLocations, getLocationRoute } from "@shared/locations";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/calculate-quote", async (req, res) => {
@@ -96,7 +97,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       priority: '0.7',
     }));
 
-    const allPages = [...staticPages, ...doorPages];
+    // Location pages - Montgomery County, PA
+    const locationPages = montgomeryCountyLocations.map(location => ({
+      loc: getAbsoluteUrl(getLocationRoute(location)),
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: '0.85',
+    }));
+
+    const allPages = [...staticPages, ...doorPages, ...locationPages];
 
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -19,6 +19,7 @@ import AboutDoors from "@/pages/AboutDoors";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import SiteMap from "@/pages/SiteMap";
+import LocationDetail from "@/pages/LocationDetail";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/sitemap" component={SiteMap} />
+      <Route path="/pennsylvania/montgomery-county/:location" component={LocationDetail} />
       <Route component={NotFound} />
     </Switch>
   );
