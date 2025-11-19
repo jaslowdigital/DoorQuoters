@@ -9,6 +9,32 @@ import { getAbsoluteUrl } from "@shared/siteConfig";
 import { getLocationRoute, getLocationBreadcrumbs } from "@shared/locations";
 import { buildLocationSchema, buildBreadcrumbSchema } from "@shared/schemaMarkup";
 
+// Import generated hero images
+import amblerHero from "@assets/generated_images/Ambler_Victorian_door_entrance_02ddabe3.png";
+import ardmoreHero from "@assets/generated_images/Ardmore_Main_Line_door_728cddb9.png";
+import blueBellHero from "@assets/generated_images/Blue_Bell_executive_door_entrance_f7e505c3.png";
+import conshohockenHero from "@assets/generated_images/Conshohocken_modern_door_868041c9.png";
+import gladwyneHero from "@assets/generated_images/Gladwyne_luxury_door_entrance_f4bc66bf.png";
+import kingOfPrussiaHero from "@assets/generated_images/King_of_Prussia_door_installation_87364261.png";
+import lansdaleHero from "@assets/generated_images/Lansdale_modern_door_installation_51ce0919.png";
+import norristownHero from "@assets/generated_images/Norristown_historic_door_entrance_55cd65fc.png";
+import pottstownHero from "@assets/generated_images/Pottstown_suburban_door_entrance_cf94af8b.png";
+import willowGroveHero from "@assets/generated_images/Willow_Grove_premium_door_a3faa026.png";
+
+// Map location slugs to imported hero images
+const heroImageMap: Record<string, string> = {
+  "ambler": amblerHero,
+  "ardmore": ardmoreHero,
+  "blue-bell": blueBellHero,
+  "conshohocken": conshohockenHero,
+  "gladwyne": gladwyneHero,
+  "king-of-prussia": kingOfPrussiaHero,
+  "lansdale": lansdaleHero,
+  "norristown": norristownHero,
+  "pottstown": pottstownHero,
+  "willow-grove": willowGroveHero,
+};
+
 interface LocationPageProps {
   location: LocationInfo;
 }
@@ -63,8 +89,12 @@ export function LocationPage({ location }: LocationPageProps) {
     `${location.name} french doors`
   ];
 
-  // Hero image - use generated image if available, otherwise use color gradient
-  const heroImagePath = `/images/locations/pennsylvania/montgomery-county/${location.heroImage.filename}`;
+  // Get hero image from map if available
+  const heroImage = heroImageMap[location.slug];
+  // For OG image, we need the full absolute URL (heroImage is already the Vite asset path)
+  const ogImageUrl = heroImage 
+    ? `${typeof window !== 'undefined' ? window.location.origin : 'https://doorquoters.com'}${heroImage}`
+    : undefined;
   
   return (
     <div className="min-h-screen bg-background">
@@ -73,14 +103,16 @@ export function LocationPage({ location }: LocationPageProps) {
         description={pageDescription}
         canonical={locationRoute}
         keywords={keywords}
-        ogImage={heroImagePath}
+        ogImage={ogImageUrl}
       />
 
       {/* Hero Section with Background Image */}
       <section 
         className="relative bg-card py-16 md:py-24 border-b border-border"
         style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, ${location.heroImage.dominantColor}22, ${location.heroImage.dominantColor}44)`,
+          backgroundImage: heroImage 
+            ? `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroImage})`
+            : `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, ${location.heroImage.dominantColor}22, ${location.heroImage.dominantColor}44)`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
