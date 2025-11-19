@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { getLocationRoute } from "@shared/locations";
+import { SITE_ADDRESS } from "@shared/siteConfig";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -146,11 +147,11 @@ export function Footer() {
                 <Mail className="h-4 w-4 flex-shrink-0 text-primary" />
                 <a href="mailto:info@doorquoters.com" className="text-muted-foreground hover:text-primary transition">info@doorquoters.com</a>
               </li>
-              <li className="flex items-start gap-3">
+              <li className="flex items-start gap-3" data-testid="footer-address">
                 <MapPin className="h-4 w-4 flex-shrink-0 mt-1 text-primary" />
                 <span className="text-muted-foreground">
-                  123 Main Street<br />
-                  Anytown, USA 12345
+                  {SITE_ADDRESS.street}<br />
+                  {SITE_ADDRESS.city}, {SITE_ADDRESS.state} {SITE_ADDRESS.zip}
                 </span>
               </li>
             </ul>

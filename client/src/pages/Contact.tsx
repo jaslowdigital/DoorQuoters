@@ -17,7 +17,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { SEOHead } from "@/components/SEOHead";
-import { SITE_ROUTES } from "@shared/siteConfig";
+import { SITE_ROUTES, SITE_ADDRESS } from "@shared/siteConfig";
 
 const contactSchema = z.object({
   name: z.string().min(1, "Name is required"),
@@ -88,8 +88,8 @@ export default function Contact() {
     {
       icon: MapPin,
       title: "Address",
-      content: "123 Main Street",
-      subtext: "Anytown, USA 12345",
+      content: SITE_ADDRESS.street,
+      subtext: `${SITE_ADDRESS.city}, ${SITE_ADDRESS.state} ${SITE_ADDRESS.zip}`,
     },
   ];
 

@@ -28,6 +28,13 @@ export const SITE_DESCRIPTION = "Get 100% free door quotes online. Professional 
 export const SITE_LOGO = "/logo.png"; // Relative path to logo
 export const SITE_PHONE = "(215) 986-2170";
 export const SITE_EMAIL = "info@doorquoters.com";
+export const SITE_ADDRESS = {
+  street: "152 S Main St",
+  city: "Ambler",
+  state: "PA",
+  zip: "19002",
+  full: "152 S Main St, Ambler, PA 19002"
+};
 
 // Social media
 export const TWITTER_HANDLE = "@doorquoters";
