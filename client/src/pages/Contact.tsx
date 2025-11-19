@@ -173,7 +173,7 @@ export default function Contact() {
                         <FormControl>
                           <Input
                             type="tel"
-                            placeholder="(555) 123-4567"
+                            placeholder="(215) 986-2170"
                             {...field}
                             data-testid="input-contact-phone"
                           />
