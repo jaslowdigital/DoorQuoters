@@ -21,6 +21,10 @@ import norristownHero from "@assets/generated_images/Norristown_historic_door_en
 import pottstownHero from "@assets/generated_images/Pottstown_suburban_door_entrance_cf94af8b.png";
 import willowGroveHero from "@assets/generated_images/Willow_Grove_premium_door_a3faa026.png";
 
+// Import default hero images for locations without specific images
+import defaultHero1 from "@assets/generated_images/Default_Pennsylvania_door_installation_2f941b58.png";
+import defaultHero2 from "@assets/generated_images/Montgomery_County_door_entrance_1665c717.png";
+
 // Map location slugs to imported hero images
 const heroImageMap: Record<string, string> = {
   "ambler": amblerHero,
@@ -34,6 +38,9 @@ const heroImageMap: Record<string, string> = {
   "pottstown": pottstownHero,
   "willow-grove": willowGroveHero,
 };
+
+// Default hero images array for fallback
+const defaultHeroImages = [defaultHero1, defaultHero2];
 
 interface LocationPageProps {
   location: LocationInfo;
@@ -89,12 +96,19 @@ export function LocationPage({ location }: LocationPageProps) {
     `${location.name} french doors`
   ];
 
-  // Get hero image from map if available
-  const heroImage = heroImageMap[location.slug];
-  // For OG image, we need the full absolute URL (heroImage is already the Vite asset path)
-  const ogImageUrl = heroImage 
-    ? `${typeof window !== 'undefined' ? window.location.origin : 'https://doorquoters.com'}${heroImage}`
-    : undefined;
+  // Get hero image from map if available, otherwise use default
+  // Use a deterministic selection based on slug to ensure consistency
+  const getDefaultHeroImage = (slug: string) => {
+    const hash = slug.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    return defaultHeroImages[hash % defaultHeroImages.length];
+  };
+  
+  const heroImage = heroImageMap[location.slug] || getDefaultHeroImage(location.slug);
+  
+  // For OG image, we need the full absolute URL
+  // The heroImage is a Vite asset path like "/assets/image-hash.png"
+  // We use getAbsoluteUrl which handles both server and client rendering safely
+  const ogImageUrl = heroImage ? getAbsoluteUrl(heroImage) : undefined;
   
   return (
     <div className="min-h-screen bg-background">
@@ -110,9 +124,7 @@ export function LocationPage({ location }: LocationPageProps) {
       <section 
         className="relative bg-card py-16 md:py-24 border-b border-border"
         style={{
-          backgroundImage: heroImage 
-            ? `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroImage})`
-            : `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), linear-gradient(135deg, ${location.heroImage.dominantColor}22, ${location.heroImage.dominantColor}44)`,
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
