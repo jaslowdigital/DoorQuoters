@@ -128,8 +128,8 @@ export function LocationPage({ location }: LocationPageProps) {
                   {index === breadcrumbs.length - 1 ? (
                     <span className="text-white font-medium">{crumb.label}</span>
                   ) : (
-                    <Link href={crumb.path}>
-                      <a className="hover:text-white transition">{crumb.label}</a>
+                    <Link href={crumb.path} className="hover:text-white transition">
+                      {crumb.label}
                     </Link>
                   )}
                 </span>

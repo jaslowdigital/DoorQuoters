@@ -88,6 +88,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       changefreq: route === SITE_ROUTES.home ? 'daily' : 'weekly',
       priority: route === SITE_ROUTES.home ? '1.0' : '0.8',
     }));
+    
+    // Montgomery County overview page
+    const montgomeryCountyPage = {
+      loc: getAbsoluteUrl('/pennsylvania/montgomery-county'),
+      lastmod: currentDate,
+      changefreq: 'weekly',
+      priority: '0.9',
+    };
 
     // Dynamic door pages
     const doorPages = Object.keys(doorTypes).map(doorId => ({
@@ -105,7 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       priority: '0.85',
     }));
 
-    const allPages = [...staticPages, ...doorPages, ...locationPages];
+    const allPages = [...staticPages, montgomeryCountyPage, ...doorPages, ...locationPages];
 
     const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

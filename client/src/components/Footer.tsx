@@ -78,6 +78,14 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link 
+                  href="/pennsylvania/montgomery-county" 
+                  className="text-muted-foreground hover:text-primary transition font-medium"
+                >
+                  All Locations (76)
+                </Link>
+              </li>
+              <li>
+                <Link 
                   href={getLocationRoute({ slug: "king-of-prussia" } as any)} 
                   className="text-muted-foreground hover:text-primary transition"
                 >
