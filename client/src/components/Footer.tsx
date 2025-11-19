@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
+import { getLocationRoute } from "@shared/locations";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -7,7 +8,7 @@ export function Footer() {
   return (
     <footer className="bg-card border-t border-border">
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 md:gap-12">
           <div>
             <h3 className="font-serif text-2xl font-bold mb-4 text-foreground">Door Quoters</h3>
             <p className="text-muted-foreground leading-relaxed mb-4">
@@ -67,6 +68,60 @@ export function Footer() {
               <li>
                 <Link href="/sitemap" className="text-muted-foreground hover:text-primary transition">
                   Site Map
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-lg mb-4 text-foreground">Montgomery County</h4>
+            <ul className="space-y-2">
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "king-of-prussia" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  King of Prussia
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "norristown" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  Norristown
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "lansdale" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  Lansdale
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "pottstown" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  Pottstown
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "willow-grove" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  Willow Grove
+                </Link>
+              </li>
+              <li>
+                <Link 
+                  href={getLocationRoute({ slug: "conshohocken" } as any)} 
+                  className="text-muted-foreground hover:text-primary transition"
+                >
+                  Conshohocken
                 </Link>
               </li>
             </ul>

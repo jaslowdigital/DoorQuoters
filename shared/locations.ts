@@ -1812,9 +1812,7 @@ export const montgomeryCountyLocations: LocationInfo[] = [
 /**
  * Helper: Lookup location by slug
  */
-export const locationsBySlug: Record<string, LocationInfo> = montgomer
-
-yCountyLocations.reduce((acc, loc) => {
+export const locationsBySlug: Record<string, LocationInfo> = montgomeryCountyLocations.reduce((acc, loc) => {
   acc[loc.slug] = loc;
   return acc;
 }, {} as Record<string, LocationInfo>);
