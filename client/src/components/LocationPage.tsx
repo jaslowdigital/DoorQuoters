@@ -124,7 +124,7 @@ export function LocationPage({ location }: LocationPageProps) {
       <section 
         className="relative bg-card py-16 md:py-24 border-b border-border"
         style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${heroImage})`,
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url(${heroImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -133,7 +133,7 @@ export function LocationPage({ location }: LocationPageProps) {
         <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10">
           <div className="max-w-4xl">
             {/* Breadcrumbs */}
-            <nav className="mb-6 text-sm text-white/80" data-testid="breadcrumbs">
+            <nav className="mb-6 text-sm text-white/90" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.4)' }} data-testid="breadcrumbs">
               {breadcrumbs.map((crumb, index) => (
                 <span key={crumb.path}>
                   {index > 0 && <span className="mx-2">/</span>}
@@ -151,12 +151,13 @@ export function LocationPage({ location }: LocationPageProps) {
             {/* H1 - Primary Heading */}
             <h1 
               className="font-serif text-4xl md:text-6xl font-bold mb-6 text-white" 
+              style={{ textShadow: '0 2px 4px rgba(0,0,0,0.5)' }}
               data-testid="heading-main"
             >
               {location.name} Door Quotes
             </h1>
             
-            <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed" data-testid="text-hero-intro">
+            <p className="text-xl md:text-2xl text-white/90 mb-8 leading-relaxed" style={{ textShadow: '0 1px 3px rgba(0,0,0,0.4)' }} data-testid="text-hero-intro">
               Get 100% free door installation quotes in {location.name}, {location.county}. 
               Professional door replacement services for all door types. Compare prices and save.
             </p>

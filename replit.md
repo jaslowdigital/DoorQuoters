@@ -35,7 +35,10 @@ The website employs a light traditional aesthetic, shifting from a dark craftsma
 ### Pages
 - **Informational**: Home, Services, About, Contact, FAQ, AboutDoors, SiteMap, PrivacyPolicy, TermsOfService.
 - **Interactive**: Quote Calculator.
-- **Dynamic Content**: Door Detail Pages (`/doors/:id`) and Geo-targeted Location Pages (`/pennsylvania/montgomery-county/:slug-door-quotes`).
+- **Dynamic Content**: 
+  - Door Detail Pages (`/doors/:id`)
+  - Geo-targeted Location Pages (`/pennsylvania/montgomery-county/:slug-door-quotes`) - All 76 pages now feature hero background images with professional styling
+  - Montgomery County Overview (`/pennsylvania/montgomery-county`) - Searchable directory of all locations
 
 ### API Endpoints
 - `POST /api/calculate-quote`: Calculates a quote based on door configuration.
