@@ -76,7 +76,7 @@ export default function Contact() {
     {
       icon: Phone,
       title: "Phone",
-      content: "(555) 123-4567",
+      content: "(215) 986-2170",
       subtext: "Mon-Fri 8am-6pm, Sat 9am-4pm",
     },
     {
@@ -103,7 +103,7 @@ export default function Contact() {
     <div className="min-h-screen">
       <SEOHead
         title="Contact Us"
-        description="Get in touch with Door Quoters. Call (555) 123-4567 or email info@doorquoters.com. We respond within 24 hours. Mon-Fri 8am-6pm, Sat 9am-4pm."
+        description="Get in touch with Door Quoters. Call (215) 986-2170 or email info@doorquoters.com. We respond within 24 hours. Mon-Fri 8am-6pm, Sat 9am-4pm."
         canonical={SITE_ROUTES.contact}
         keywords={["contact door quoters", "door installation contact", "door company phone", "door quote contact"]}
       />

@@ -90,7 +90,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul className="space-y-2 mb-8">
               <li className="text-muted-foreground">Email: privacy@doorquoters.com</li>
-              <li className="text-muted-foreground">Phone: (555) 123-4567</li>
+              <li className="text-muted-foreground">Phone: (215) 986-2170</li>
             </ul>
           </div>
         </div>

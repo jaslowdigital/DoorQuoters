@@ -88,8 +88,8 @@ export function Navigation() {
 
             <div className="flex items-center gap-2 text-foreground ml-4">
               <Phone className="h-5 w-5" />
-              <a href="tel:5551234567" className="text-lg font-semibold hover:text-primary transition">
-                (555) 123-4567
+              <a href="tel:2159862170" className="text-lg font-semibold hover:text-primary transition">
+                (215) 986-2170
               </a>
             </div>
             
@@ -170,8 +170,8 @@ export function Navigation() {
 
             <div className="flex items-center gap-2 px-4 py-3 text-foreground">
               <Phone className="h-5 w-5" />
-              <a href="tel:5551234567" className="font-semibold">
-                (555) 123-4567
+              <a href="tel:2159862170" className="font-semibold">
+                (215) 986-2170
               </a>
             </div>
 

@@ -179,7 +179,7 @@ export function LocationPage({ location }: LocationPageProps) {
                 data-testid="button-call-now"
               >
                 <Phone className="mr-2 h-5 w-5" />
-                (555) 123-4567
+                (215) 986-2170
               </Button>
             </div>
           </div>

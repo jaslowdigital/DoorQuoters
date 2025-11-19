@@ -26,7 +26,7 @@ export const SITE_URL = getSiteUrl();
 export const SITE_NAME = "Door Quoters";
 export const SITE_DESCRIPTION = "Get 100% free door quotes online. Professional door installation and replacement services. Compare prices on entry doors, patio doors, french doors, and more.";
 export const SITE_LOGO = "/logo.png"; // Relative path to logo
-export const SITE_PHONE = "(555) 123-4567";
+export const SITE_PHONE = "(215) 986-2170";
 export const SITE_EMAIL = "info@doorquoters.com";
 
 // Social media

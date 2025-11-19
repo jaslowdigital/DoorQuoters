@@ -107,7 +107,7 @@ export function LeadCaptureModal({ open, zipCode, onSubmit, isProcessing = false
                   <FormLabel>Phone Number *</FormLabel>
                   <FormControl>
                     <Input
-                      placeholder="(555) 123-4567"
+                      placeholder="(215) 986-2170"
                       {...field}
                       onChange={handlePhoneChange(field.onChange)}
                       maxLength={14}
